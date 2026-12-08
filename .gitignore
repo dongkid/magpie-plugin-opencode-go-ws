@@ -2,3 +2,6 @@ node_modules/
 *.log
 .DS_Store
 Thumbs.db
+
+# 交接文档：本地留存，不进版本库、不随包发布
+HANDOFF.md
