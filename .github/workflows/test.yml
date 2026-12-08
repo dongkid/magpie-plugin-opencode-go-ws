@@ -13,5 +13,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: unit tests
-        run: node test/unit.mjs
+      - uses: oven-sh/setup-bun@v2
+      - name: unit tests (node)
+        run: node provider.test.mjs
+      - name: unit tests (bun, as the community repo runs them)
+        run: bun test

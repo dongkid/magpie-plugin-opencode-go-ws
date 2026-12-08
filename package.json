@@ -1,28 +1,36 @@
 {
   "name": "magpie-plugin-opencode-go-ws",
-  "version": "0.3.1",
-  "description": "OpenCode Go served over the Responses WebSocket, as OpenCode's own client speaks it (shows as OPG WS)",
+  "version": "0.4.0",
+  "description": "OpenCode Go over the Responses WebSocket, as OpenCode's own client speaks it (shows as OPG WS)",
+  "homepage": "https://github.com/dongkid/magpie-plugin-opencode-go-ws",
   "type": "module",
-  "main": "./index.mjs",
+  "main": "./opencode.mjs",
   "exports": {
-    ".": "./index.mjs"
+    ".": "./opencode2.mjs"
   },
   "files": [
-    "index.mjs",
+    "opencode.mjs",
+    "opencode2.mjs",
     "provider.mjs",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
-    "test": "node test/unit.mjs"
+    "test": "node provider.test.mjs"
   },
   "keywords": [
     "opencode",
     "opencode-plugin",
     "opencode-go",
     "magpie",
-    "websocket"
+    "websocket",
+    "responses"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dongkid/magpie-plugin-opencode-go-ws.git"
+  },
   "magpie": {
     "icon": "https://opencode.ai/favicon-v3.ico",
     "maxConcurrency": 4

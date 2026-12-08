@@ -1,0 +1,13 @@
+{
+  "package": "magpie-plugin-opencode-go-ws",
+  "name": "OPG WS",
+  "icon": "https://opencode.ai/favicon-v3.ico",
+  "providers": [
+    "opencode-go-ws"
+  ],
+  "community": false,
+  "summary": {
+    "en": "OpenCode Go over the Responses WebSocket, as OpenCode's own client speaks it: the same key and models as the built-in opencode-go, one socket per conversation with previous_response_id deltas, cancellation and concurrent turns. The built-in cannot reach this transport.",
+    "zh": "用 OpenCode 官方客户端的方式走 Responses WebSocket 使用 OpenCode Go：与内置 opencode-go 共用同一把 key 和同一批模型，一条会话复用一条连接并用 previous_response_id 只发新增，支持取消与同会话并发。内置实现走不到这条通道。"
+  }
+}

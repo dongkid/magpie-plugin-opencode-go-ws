@@ -9,16 +9,42 @@ Responses-over-WebSocket 通道跟 opencode.ai 说话，而不是普通 HTTPS �
 
 ## 装 / 卸
 
+从 GitHub 装：
+
+```
+magpie plugin add github:dongkid/magpie-plugin-opencode-go-ws
+magpie plugin rm  magpie-plugin-opencode-go-ws
+```
+
+从本地文件夹装（开发时）：
+
 ```
 magpie plugin add <克隆下来的文件夹>
 magpie plugin rm  <克隆下来的文件夹>
 ```
+
+包同时支持 OpenCode 1.x / magpie（`opencode.mjs`）和 OpenCode 2.x（`opencode2.mjs`，与社区仓库
+其余包使用同一个适配文件）。
 
 装好后：**插件页 → OpenCode Go (WebSocket) → 登录/添加密钥**，粘贴 `oc_sk_…`；
 然后到**供应商页 → OPG WS**，勾选要用的模型（agent 的选择器里每个模型后面显示 `· OPG WS`）。
 DSH 里选 `opencode-go-ws/<模型>` 即可。
 
 不会动你现有的 `opencode-go` 供应商。
+
+## 和内置 `opencode-go` 的区别
+
+同一个账号、同一把 key、同一批模型（共用同一份额度池），区别只在**传输**：
+
+| | 内置 `opencode-go` | 本插件 `opencode-go-ws` |
+|---|---|---|
+| 端点 | 普通 HTTPS `POST /responses` | **WebSocket** `/responses`（`OpenAI-Beta: responses_websockets=2026-02-06`）|
+| 每轮上行 | 整段对话 | 一条会话一条连接，`previous_response_id` **只发新增** |
+| 取消 / 并发 / 断线 | — | 都有处理：取消会通知服务端，同会话并发各走各的连接，断线整段重发且缓存照样命中 |
+| 为什么内置做不到 | gzip 请求体被它的 socket 判断当成"非流式"，静默退回 HTTP | 本插件自己发请求，绕开那段判断 |
+
+内置实现修好后（见 [yetone/magpie#9501](https://github.com/yetone/magpie/issues/9501)），两者会重叠；
+届时用哪个都行，额度是同一个。
 
 ## 模型列表：读出来，不试出来
 
@@ -150,6 +176,9 @@ node test/unit.mjs
 
 ## 版本
 
+- 0.4.0：按社区包的规范整理结构——入口分为 `opencode.mjs`（OpenCode 1.x / magpie）与
+  `opencode2.mjs`（OpenCode 2.x 适配，与社区仓库同源），测试改用 `node:test` 并让
+  `bun test` / `node` 都能跑，补上 `repository` / `homepage` 与"和内置实现的区别"一节。
 - 0.3.1：供应商显示名改为 **OPG WS**，agent 的选择器不再出现 "OpenCode Go (WebSocket)" 那样占满一行。
 - 0.3.0：模型列表改为动态读取（渠道 `/models` + models.dev 目录），支持该渠道的全部模型，
   每个模型带自己的 API、上下文、模态、价格与推理档位；绝不对模型发试探请求；非 OpenAI 端点的

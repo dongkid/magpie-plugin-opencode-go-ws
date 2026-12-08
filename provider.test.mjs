@@ -1,21 +1,14 @@
-// Unit tests for the pieces that need no socket. Run: node test/unit.mjs
+// Unit tests for the pieces that need no socket. Run: bun test, or
+// node provider.test.mjs
+import { test } from "node:test"
 import assert from "node:assert/strict"
-import { __test } from "../provider.mjs"
+import { __test } from "./provider.mjs"
 
 const { frameBytes, parseFrames, planDelta, socketMessage, isStalePrevious, sessionOf, openingOf, modelIds, hookModel, configModel } = __test
-let passed = 0
 
-function ok(name, fn) {
-  try {
-    fn()
-    passed += 1
-    console.log("ok   " + name)
-  } catch (error) {
-    console.error("FAIL " + name)
-    console.error(error && error.stack || error)
-    process.exitCode = 1
-  }
-}
+// node:test, which both runners take: "bun test" (the community repository's
+// way) and "node provider.test.mjs"
+const ok = (name, fn) => test(name, fn)
 
 ok("frames round-trip at every length class", () => {
   for (const size of [0, 1, 5, 125, 126, 127, 65535, 65536, 200000]) {
@@ -182,4 +175,4 @@ ok("a zero-price model is marked free", () => {
   assert.equal(hookModel("p", { cost: { input: 0.15, output: 0.6 } }).free, false)
 })
 
-console.log("\n" + passed + " checks passed")
+
